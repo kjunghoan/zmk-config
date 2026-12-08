@@ -1,2 +1,7 @@
-
-.zmk/
+.zmk-workspaces/
+.direnv/
+.envrc.local
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

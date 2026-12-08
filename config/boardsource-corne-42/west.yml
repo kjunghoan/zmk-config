@@ -1,0 +1,18 @@
+---
+manifest:
+  remotes:
+    - name: zmkfirmware
+      url-base: https://github.com/zmkfirmware
+    - name: boardsource
+      url-base: https://github.com/boardsource
+  projects:
+    - name: zmk
+      remote: zmkfirmware
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
+      import: app/west.yml
+    - name: wireless-corne_zmk_config
+      remote: boardsource
+      revision: 2158104902e164c317e35f53dfa0ca1e36e1a751
+      path: modules/boards/wireless-corne_zmk_config
+  self:
+    path: config

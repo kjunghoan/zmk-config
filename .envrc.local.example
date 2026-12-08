@@ -1,0 +1,5 @@
+# macOS
+export ZMK_BOOTLOADER_MOUNT_DIRECTORY="/Volumes"
+
+# Linux
+# export ZMK_BOOTLOADER_MOUNT_DIRECTORY="/run/media/$USER"

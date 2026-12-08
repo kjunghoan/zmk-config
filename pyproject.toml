@@ -1,0 +1,51 @@
+[project]
+name = "zmk-config"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = [
+  "west",
+  "pyelftools",
+  "pyyaml",
+  "pykwalify",
+  "packaging",
+  "intelhex",
+  "colorama",
+  "jsonschema",
+  "setuptools",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts", "tests"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "N", "PTH", "RET"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+  "command_runner",
+  "firmware_build",
+  "firmware_flash",
+  "keyboard_definition",
+  "keyboard_directory_factory",
+  "pin_status",
+  "pin_upgrade",
+  "tool_errors",
+  "zmk_keyboard",
+]
+
+[tool.pyright]
+typeCheckingMode = "strict"
+include = ["scripts", "tests"]
+extraPaths = ["scripts", "tests"]
+venvPath = "."
+venv = ".venv"

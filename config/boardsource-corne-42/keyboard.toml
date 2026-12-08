@@ -1,0 +1,9 @@
+bootloader_volume = "BS_KBD"
+
+[[part]]
+name = "left"
+board = "blecorne_left"
+
+[[part]]
+name = "right"
+board = "blecorne_right"

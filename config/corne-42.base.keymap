@@ -1,0 +1,158 @@
+/*
+* Copyright (c) 2020 The ZMK Contributors
+*
+* SPDX-License-Identifier: MIT
+*/
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/rgb.h>
+#include <dt-bindings/zmk/outputs.h>
+
+// Layer definitions
+#define DEFAULT 0
+#define LOWER   1
+#define RAISE   2
+#define ADJUST  3
+
+/ {
+  macros {
+    bt_select: bt_select {
+      compatible = "zmk,behavior-macro-one-param";
+      #binding-cells = <1>;
+      bindings = <&macro_param_1to2>, <&bt BT_SEL MACRO_PLACEHOLDER>;
+    };
+
+    bt_select_and_clear: bt_select_and_clear {
+      compatible = "zmk,behavior-macro-one-param";
+      #binding-cells = <1>;
+      bindings = <&macro_param_1to2>, <&bt BT_SEL MACRO_PLACEHOLDER>, <&bt BT_CLR>;
+    };
+  };
+
+  behaviors {
+    spc_lower: space_lower {
+      compatible = "zmk,behavior-hold-tap";
+      #binding-cells = <2>;
+      tapping-term-ms = <200>;
+      flavor = "tap-preferred";
+      bindings = <&mo>, <&kp>;
+    };
+
+    bt_profile: bt_profile {
+      compatible = "zmk,behavior-hold-tap";
+      #binding-cells = <2>;
+      tapping-term-ms = <5000>;
+      flavor = "tap-preferred";
+      bindings = <&bt_select_and_clear>, <&bt_select>;
+    };
+  };
+
+  conditional_layers {
+    compatible = "zmk,conditional-layers";
+    tri_layer {
+      if-layers = <LOWER RAISE>;
+      then-layer = <ADJUST>;
+    };
+  };
+
+  keymap {
+    compatible = "zmk,keymap";
+
+    default_layer {
+      bindings = <
+//    ┌──────┬───┬───┬──────┬──────┬───────────┐   ┌─────┬───────┬─────┬───┬───┬──────┐
+//    │ tab  │ Q │ W │  E   │  R   │     T     │   │  Y  │   U   │  I  │ O │ P │ bspc │
+//    ├──────┼───┼───┼──────┼──────┼───────────┤   ├─────┼───────┼─────┼───┼───┼──────┤
+//    │ lctl │ A │ S │  D   │  F   │     G     │   │  H  │   J   │  K  │ L │ ; │  '   │
+//    ├──────┼───┼───┼──────┼──────┼───────────┤   ├─────┼───────┼─────┼───┼───┼──────┤
+//    │ lsft │ Z │ X │  C   │  V   │     B     │   │  N  │   M   │  ,  │ . │ / │ rsft │
+//    └──────┴───┴───┼──────┼──────┼───────────┤   ├─────┼───────┼─────┼───┴───┴──────┘
+//                   │ lgui │ lalt │ spc/lower │   │ ent │ raise │ esc │
+//                   └──────┴──────┴───────────┘   └─────┴───────┴─────┘
+  &kp TAB     &kp Q   &kp W   &kp E      &kp R      &kp T                        &kp Y     &kp U       &kp I       &kp O     &kp P      &kp BSPC
+  &kp LCTRL   &kp A   &kp S   &kp D      &kp F      &kp G                        &kp H     &kp J       &kp K       &kp L     &kp SEMI   &kp SQT
+  &kp LSHFT   &kp Z   &kp X   &kp C      &kp V      &kp B                        &kp N     &kp M       &kp COMMA   &kp DOT   &kp FSLH   &kp RSHFT
+                              &kp LGUI   &kp LALT   &spc_lower LOWER SPACE       &kp RET   &mo RAISE   &kp ESC
+      >;
+    };
+
+    lower_layer {
+      bindings = <
+//    ┌──────┬───┬───┬──────┬──────┬───────────┐   ┌─────┬─────┬─────┬───┬───┬──────┐
+//    │ esc  │ ! │ @ │  #   │  $   │     %     │   │  ^  │  &  │  *  │ ( │ ) │ bspc │
+//    ├──────┼───┼───┼──────┼──────┼───────────┤   ├─────┼─────┼─────┼───┼───┼──────┤
+//    │ lctl │ 1 │ 2 │  3   │  4   │     5     │   │  -  │  =  │  `  │ [ │ ] │  \   │
+//    ├──────┼───┼───┼──────┼──────┼───────────┤   ├─────┼─────┼─────┼───┼───┼──────┤
+//    │ lsft │ 6 │ 7 │  8   │  9   │     0     │   │  _  │  +  │  ~  │ { │ } │  |   │
+//    └──────┴───┴───┼──────┼──────┼───────────┤   ├─────┼─────┼─────┼───┴───┴──────┘
+//                   │ lgui │ lalt │ spc/lower │   │ ent │     │     │
+//                   └──────┴──────┴───────────┘   └─────┴─────┴─────┘
+  &kp ESC     &kp EXCL   &kp AT   &kp HASH   &kp DLLR   &kp PRCNT                    &kp CARET   &kp AMPS    &kp ASTRK   &kp LPAR   &kp RPAR   &kp BSPC
+  &kp LCTRL   &kp N1     &kp N2   &kp N3     &kp N4     &kp N5                       &kp MINUS   &kp EQUAL   &kp GRAVE   &kp LBKT   &kp RBKT   &kp BSLH
+  &kp LSHFT   &kp N6     &kp N7   &kp N8     &kp N9     &kp N0                       &kp UNDER   &kp PLUS    &kp TILDE   &kp LBRC   &kp RBRC   &kp PIPE
+                                  &kp LGUI   &kp LALT   &spc_lower LOWER SPACE       &kp RET     &trans      &trans
+      >;
+    };
+
+    raise_layer {
+      bindings = <
+//    ┌──────┬──────┬──────┬──────┬──────┬───────────┐   ┌──────┬──────┬─────┬──────┬───────┬──────┐
+//    │ esc  │  f1  │  f2  │  f3  │  f4  │    f5     │   │  f6  │  f7  │ f8  │  f9  │  f10  │ del  │
+//    ├──────┼──────┼──────┼──────┼──────┼───────────┤   ├──────┼──────┼─────┼──────┼───────┼──────┤
+//    │ lctl │ home │ pgdn │ pgup │ end  │    f11    │   │ left │ down │ up  │ rght │  f12  │ home │
+//    ├──────┼──────┼──────┼──────┼──────┼───────────┤   ├──────┼──────┼─────┼──────┼───────┼──────┤
+//    │ lsft │      │      │      │ caps │   capsw   │   │      │      │     │ caps │ capsw │ end  │
+//    └──────┴──────┴──────┼──────┼──────┼───────────┤   ├──────┼──────┼─────┼──────┴───────┴──────┘
+//                         │ lgui │ lalt │ spc/lower │   │ ent  │      │     │
+//                         └──────┴──────┴───────────┘   └──────┴──────┴─────┘
+  &kp ESC     &kp F1     &kp F2      &kp F3      &kp F4     &kp F5                       &kp F6     &kp F7     &kp F8   &kp F9      &kp F10      &kp DEL
+  &kp LCTRL   &kp HOME   &kp PG_DN   &kp PG_UP   &kp END    &kp F11                      &kp LEFT   &kp DOWN   &kp UP   &kp RIGHT   &kp F12      &kp HOME
+  &kp LSHFT   &trans     &trans      &trans      &kp CAPS   &caps_word                   &trans     &trans     &trans   &kp CAPS    &caps_word   &kp END
+                                     &kp LGUI    &kp LALT   &spc_lower LOWER SPACE       &kp RET    &trans     &trans
+      >;
+    };
+
+    adjust_layer {
+      bindings = <
+//    ┌─────┬──────────┬──────────┬──────┬──────┬─────┐   ┌─────────┬─────────┬─────────┬──────┬─────┬─────┐
+//    │     │          │   mute   │ vold │ volu │     │   │ ug_ tog │ ug_ br+ │ ug_ br- │      │     │     │
+//    ├─────┼──────────┼──────────┼──────┼──────┼─────┤   ├─────────┼─────────┼─────────┼──────┼─────┼─────┤
+//    │     │   bt 0   │   bt 1   │ bt 2 │ bt 3 │     │   │         │  play   │  prev   │ next │     │     │
+//    ├─────┼──────────┼──────────┼──────┼──────┼─────┤   ├─────────┼─────────┼─────────┼──────┼─────┼─────┤
+//    │     │ out_ usb │ out_ ble │      │      │     │   │         │         │         │      │     │     │
+//    └─────┴──────────┴──────────┼──────┼──────┼─────┤   ├─────────┼─────────┼─────────┼──────┴─────┴─────┘
+//                                │ lgui │ lalt │ spc │   │   ent   │         │         │
+//                                └──────┴──────┴─────┘   └─────────┴─────────┴─────────┘
+  &trans   &trans            &kp C_MUTE        &kp C_VOL_DN      &kp C_VOL_UP      &trans          &rgb_ug RGB_TOG   &rgb_ug RGB_BRI   &rgb_ug RGB_BRD   &trans       &trans   &trans
+  &trans   &bt_profile 0 0   &bt_profile 1 1   &bt_profile 2 2   &bt_profile 3 3   &trans          &trans            &kp C_PP          &kp C_PREV        &kp C_NEXT   &trans   &trans
+  &trans   &out OUT_USB      &out OUT_BLE      &trans            &trans            &trans          &trans            &trans            &trans            &trans       &trans   &trans
+                                               &kp LGUI          &kp LALT          &kp SPACE       &kp RET           &trans            &trans
+      >;
+    };
+  };
+};
+
+/*
+qmk:json:start
+{
+  "layout": [
+    "x x x x x x _ x x x x x x",
+    "x x x x x x _ x x x x x x",
+    "x x x x x x _ x x x x x x",
+    "_ _ _ x x x _ x x x _ _ _"
+  ],
+  "comment_preview": {
+    "keymap_overrides": {
+      "&spc_lower LOWER SPACE": "spc/lower",
+      "&mo RAISE": "raise",
+      "&bt_profile 0 0": "bt 0",
+      "&bt_profile 1 1": "bt 1",
+      "&bt_profile 2 2": "bt 2",
+      "&bt_profile 3 3": "bt 3"
+    }
+  }
+}
+qmk:json:end
+*/
